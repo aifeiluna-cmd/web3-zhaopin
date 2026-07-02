@@ -1,0 +1,87 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>链聘 CN - Web3 职位聚合平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="链聘 CN 首页"><span class="brand-mark">链</span><span><strong>链聘 CN</strong><small>面向大陆候选人的 Web3 职位聚合</small></span></a>
+    <nav class="nav" aria-label="主导航"><a href="#jobs">职位</a><a href="#companies">公司源</a><a href="#workflow">审核规则</a><a href="#admin">后台</a></nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">◐</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Official Careers / Manual Review / China-friendly</p>
+        <h1>只发布经过审核的 Web3 官方职位</h1>
+        <p class="lead">面向中国大陆求职者，聚合 Binance、OKX、Bybit、Bitget 等 Web3 公司官网 Career 页职位。LinkedIn 只保留人工录入或公开申请链接，不做硬抓取。</p>
+        <div class="hero-actions"><a class="primary-action" href="#jobs">查看职位</a><a class="secondary-action" href="#admin">进入后台</a></div>
+      </div>
+      <aside class="status-panel" aria-label="平台统计">
+        <div><span>已发布职位</span><strong id="jobCount">0</strong></div>
+        <div><span>待审核职位</span><strong id="pendingCount">0</strong></div>
+        <div><span>覆盖公司</span><strong id="companyCount">0</strong></div>
+      </aside>
+    </section>
+
+    <section class="quick-search" aria-label="职位搜索">
+      <label for="jobSearch">搜索职位、公司、地点、职能或来源</label>
+      <div class="search-row"><input id="jobSearch" type="search" placeholder="例如：Binance、合规、远程、香港、产品" /><button id="clearSearch" type="button">清空</button></div>
+    </section>
+
+    <section class="section" id="jobs">
+      <div class="section-heading"><div><p class="eyebrow">Published Jobs</p><h2>大陆候选人可申请职位</h2></div><p class="section-note">仅展示已通过管理员审核的职位。</p></div>
+      <div class="filter-bar" id="jobFilters"></div>
+      <div class="job-layout"><div class="card-grid" id="jobGrid"></div><aside class="detail-panel" id="jobDetail"><h3>选择一个职位</h3><p>点击职位卡片查看申请方式、来源链接、邮箱和适合大陆候选人的判断。</p></aside></div>
+    </section>
+
+    <section class="section band" id="companies">
+      <div class="section-heading"><div><p class="eyebrow">Career Sources</p><h2>公司官网 Career 来源</h2></div><p class="section-note">自动采集只从官网 Career 页或其招聘系统读取，所有结果进入待审核。</p></div>
+      <div class="source-grid" id="sourceGrid"></div>
+    </section>
+
+    <section class="section two-column" id="workflow">
+      <div><div class="section-heading compact"><p class="eyebrow">Review Rules</p><h2>职位审核规则</h2></div><div class="guide-list" id="ruleList"></div></div>
+      <div><div class="section-heading compact"><p class="eyebrow">Apply Method</p><h2>投递方式</h2></div><div class="checklist" id="applyMethodList"></div></div>
+    </section>
+
+    <section class="section admin-section" id="admin">
+      <div class="section-heading"><div><p class="eyebrow">Admin Console</p><h2>管理员职位后台</h2></div><p class="section-note">企业不能自主发布，职位由管理员手动添加或从官网 Career 页采集后审核。</p></div>
+      <div class="admin-layout">
+        <form class="admin-form" id="adminJobForm">
+          <h3>创建/编辑职位</h3>
+          <input type="hidden" name="id" />
+          <div class="admin-form-grid">
+            <label>职位名称<input name="title" required placeholder="Compliance Manager" /></label>
+            <label>公司<select name="company" id="companySelect"></select></label>
+            <label>职能<select name="function"><option>技术</option><option>产品</option><option>运营</option><option>市场</option><option>BD</option><option>合规</option><option>客服</option><option>数据</option></select></label>
+            <label>地点<input name="location" required placeholder="香港 / 远程 / 新加坡" /></label>
+            <label>地区<select name="region"><option>海外</option><option>中国大陆</option><option>香港</option><option>新加坡</option><option>迪拜</option><option>远程</option></select></label>
+            <label>远程方式<select name="remote"><option>办公室</option><option>混合办公</option><option>远程</option><option>可协商</option></select></label>
+            <label>语言要求<input name="language" placeholder="中文友好 / 英文工作 / 双语" /></label>
+            <label>申请方式<select name="applyType"><option value="url">官网/LinkedIn 链接</option><option value="email">邮箱投递</option><option value="both">链接 + 邮箱</option></select></label>
+            <label>申请链接<input name="applyUrl" placeholder="https://..." /></label>
+            <label>投递邮箱<input name="applyEmail" placeholder="jobs@example.com" /></label>
+            <label>来源平台<select name="sourcePlatform"><option>Company Career Page</option><option>Greenhouse</option><option>Lever</option><option>Ashby</option><option>Workday</option><option>LinkedIn Manual</option><option>Manual</option></select></label>
+            <label>原始来源链接<input name="sourceUrl" required placeholder="公司官网职位链接" /></label>
+            <label>适合大陆候选人<select name="cnFriendly"><option value="true">适合</option><option value="review">需人工判断</option><option value="false">不适合</option></select></label>
+            <label>风险等级<select name="riskLevel"><option>低</option><option>中</option><option>高</option></select></label>
+          </div>
+          <label>职位摘要<textarea name="summary" rows="3" placeholder="岗位职责、申请要求、是否需要工签等"></textarea></label>
+          <label>风险/合规提示<textarea name="riskNote" rows="3" placeholder="例如：需确认不面向境内居民做交易推广"></textarea></label>
+          <div class="admin-actions"><label class="switch-row"><input name="published" type="checkbox" /><span>审核通过并发布</span></label><button class="secondary-action" id="resetAdminForm" type="button">清空</button><button class="primary-action" type="submit">保存职位</button></div>
+          <output id="adminResult">保存为草稿或审核通过后发布到前台。</output>
+        </form>
+        <div class="admin-board"><div class="card-topline"><span>职位审核队列</span><strong id="adminJobCount">0 条</strong></div><div class="admin-list" id="adminJobList"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>链聘 CN MVP</span><a href="#jobs">职位</a><a href="#admin">管理员后台</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
